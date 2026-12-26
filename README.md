@@ -2,7 +2,7 @@
 
 *One blink can change everything.*
 
-A city freezes at 23:59 on New Year's Eve. Blink as the orb enters the green zone to restore the street lights, snowfall, buildings and clock, then ring in 2027. Five successful blinks unlock the finale. A miss keeps your progress.
+A city freezes at 23:59 on New Year's Eve. Blink both eyes when the orb enters the green zone. Each successful blink restores part of the city. Five unlock the 2027 finale. A miss keeps your progress.
 
 **Windows x64.** This checkout contains all eight stills, 16 animation files and four sections of the ACE-Step v1.5 XL score. Play all five stages in Simulation after installing the runtime. No additional media, camera or SDK key is required for Simulation. The eight optional sound effects are omitted.
 
@@ -69,7 +69,7 @@ Run `npm run media` to check the files, then restart the app. Any subset works. 
 
 - Use only footage and faces you have permission to process. Virtual input never falls back to a physical camera. The app denies microphone and screen capture requests. Camera access requires a separate live launch and fresh in-game consent for each run.
 - During the freeze sequence, SDK modes provide a video-only stream to SmartSpectra and request only `BLINKING`. The game uses blink events for timing and SDK status for feedback. It stops input at the fifth success, on return to the title or on exit. The game does not intentionally save recordings or measurement histories.
-- SDK telemetry and accumulated output are disabled. Native SDK authentication and service traffic may still occur and both SDK modes can consume credits. Review the provider's data practices before using either mode. Use Simulation to avoid opening a session.
+- The SDK processes blinks on the device. Both SDK modes require [online authentication](https://presagetech.com/docs/smartspectra-sdk/headless-testing-in-ci.md) and can consume credits. The game disables [SDK telemetry](https://presagetech.com/docs/smartspectra-sdk/telemetry-and-privacy) and accumulated output. It does not request AI Insights. Use Simulation to avoid opening a session.
 - Enter your own API key only in the masked field for the current run. The game clears the field and passes the key to the SDK in memory. Never put keys in source files, commands, screenshots, commits or issue reports.
 - The Git allowlist excludes new files by default. Keep optional effects, dependencies, build output and recordings outside version control. Review staged changes for secrets before sharing. Ignore rules do not protect edits to tracked files or forced additions.
 
@@ -78,6 +78,8 @@ Run `npm run media` to check the files, then restart the app. Any subset works. 
 **This package, Simulation.** The game ran on Windows x64 with Electron 43.8.1 and SwiftShader using only bundled media, with all eight optional effects absent. Five simulated Space inputs restored the city. The four score sections started in order. The snow loop, final artwork, replay and return to the title were verified. No SDK session or device capture was used. The portable SDK adapter has been build-checked only.
 
 **Original build, real SDK and virtual video.** A controlled run on Windows x64 used SmartSpectra 3.5.0 with Electron 43.8.1 and SwiftShader. The video playhead was positioned at 1.40 seconds for the first turn. The dial speed and target stayed unchanged. A real `BLINKING` event reached the dial at 46.8° inside the 22.5°–67.5° target. The street lights came on and Snowfall opened at 1/5. The test stopped there. It used no simulated input, physical camera or microphone. The remaining four stages and live camera operation were outside this SDK test.
+
+**Original build, live camera.** In a separate, consented test using a built-in laptop camera, one SmartSpectra 3.5.0 `BLINKING` event triggered a hit at 43.70° inside the 22.5°–67.5° target. The street lights came on and Snowfall opened at 1/5. The test ended there. The player confirmed blinking both eyes together. The SDK reports a single blink flag without separate left and right eye readings. The test used no virtual video, simulated input or microphone. The recording shows only the game and event data.
 
 **Original build, Simulation.** A separate SDK-free playthrough checked a miss, duplicate and transition handling, all five stages, the finale and replay.
 
