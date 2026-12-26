@@ -1,0 +1,22 @@
+{
+  "name": "midnight-freeze",
+  "productName": "Midnight Freeze",
+  "version": "0.1.0",
+  "private": true,
+  "main": "app/main.cjs",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "media": "node start-swiftshader.cjs --media",
+    "runtime": "install-electron",
+    "build": "esbuild app/blink.mjs --bundle --platform=browser --format=esm --outfile=app/dist/input.mjs",
+    "start": "node start-swiftshader.cjs",
+    "live": "node start-swiftshader.cjs --live"
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "3.5.0"
+  },
+  "devDependencies": {
+    "electron": "43.8.1",
+    "esbuild": "0.25.12"
+  }
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Midnight Freeze</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./renderer.mjs"></script>
+</head>
+<body>
+<svg width="0" height="0" class="symbols" aria-hidden="true">
+    <defs>
+        <path id="star" d="M0 -18 Q1 -2 11 0 Q1 2 0 18 Q-1 2 -11 0 Q-1 -2 0 -18"/>
+        <symbol id="ornament" viewBox="0 0 300 44">
+            <g fill="none" stroke="currentColor" stroke-width=".8">
+                <path d="M0 22h106l12 -4 12 4 -12 4 -12 -4m24 0 20 -18 20 18 -20 18 -20 -18m40 0 12 -4 12 4 -12 4 -12 -4m24 0h106"/>
+                <circle cx="150" cy="22" r="12"/>
+            </g>
+            <g fill="currentColor"><use href="#star" x="150" y="22"/><circle cx="99" cy="22" r="2"/><circle cx="201" cy="22" r="2"/></g>
+        </symbol>
+        <symbol id="eye" viewBox="0 0 24 24">
+            <path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.5"/>
+        </symbol>
+        <symbol id="sound" viewBox="0 0 24 24">
+            <path d="M3 9h4l5 -4v14l-5 -4H3Z"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/>
+        </symbol>
+        <symbol id="mute" viewBox="0 0 24 24">
+            <path d="M3 9h4l5 -4v14l-5 -4H3ZM16 9l6 6m0 -6 -6 6"/>
+        </symbol>
+    </defs>
+</svg>
+<main id="stage" data-phase="title">
+    <div id="scene"><img id="city" alt="" draggable="false"></div>
+    <div id="warmth"></div>
+    <div id="weather"></div>
+    <div id="shade"></div>
+    <section id="title" class="screen active">
+        <div id="motes" aria-hidden="true"></div>
+        <div class="lockup">
+            <div class="eyebrow">New Year <span>✦</span> 2027</div>
+            <h1>Midnight<br><span>Freeze</span></h1>
+            <svg class="ornament"><use href="#ornament"/></svg>
+            <p>One blink can change everything.</p>
+            <button class="primary" id="play">Play</button>
+        </div>
+    </section>
+    <div id="frozenTime" class="caps"><span>23:59</span></div>
+    <section id="dial" aria-hidden="true">
+        <img id="ring" alt="">
+        <img id="arc" alt="">
+        <div id="orbit"><img id="orb" alt=""></div>
+        <img id="burst" alt="">
+    </section>
+    <section id="hud">
+        <div id="steps" aria-label="Progress"><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="objective" class="caps" aria-live="polite"></div>
+        <div id="instruction">Blink when the orb enters the green zone.</div>
+        <div id="hint" class="caps"></div>
+    </section>
+    <section id="victory" class="screen">
+        <div class="eyebrow">Time restored</div>
+        <h2>Happy New Year!</h2>
+        <button id="replay" class="primary">Play again</button>
+    </section>
+    <div id="actions">
+        <button id="home" class="icon" title="Return to title (Esc)" aria-label="Return to title">
+            <svg><path d="M3 11l9 -8 9 8m-16 -1v10h5v-6h4v6h5V10"/></svg>
+        </button>
+        <button id="volume" class="icon" aria-label="Mute" title="Sound (M)">
+            <svg><use href="#sound"/></svg>
+        </button>
+        <button id="screen" class="icon" aria-label="Fullscreen" title="Fullscreen (F)">
+            <svg><path d="M4 10V4h6M14 4h6v6m0 4v6h-6M10 20H4v-6"/></svg>
+        </button>
+    </div>
+    <button id="input" aria-haspopup="dialog">
+        <svg><use href="#eye"/></svg><span id="modeName">Simulation · Space</span><span class="chevron"></span>
+    </button>
+    <dialog id="settings" aria-labelledby="inputTitle">
+        <form id="options" autocomplete="off">
+            <button type="button" id="close" class="icon" aria-label="Close">×</button>
+            <h2 id="inputTitle">Blink input</h2>
+            <div id="modes">
+                <button type="button" data-mode="sim">Simulation</button>
+                <button type="button" data-mode="file">Virtual file</button>
+                <button type="button" data-mode="live">Live camera</button>
+            </div>
+            <p id="description"></p>
+            <label id="sourceRow">Virtual source<input id="source" type="file" accept=".mp4,.webm,.png,.jpg,.jpeg,.webp"></label>
+            <label id="keyRow">SmartSpectra API key<input id="credential" type="password" autocomplete="off" spellcheck="false" placeholder="Used for this run only"></label>
+            <label id="consentRow"><input id="consent" type="checkbox">I allow the camera for this run only.</label>
+            <button type="submit" class="primary" id="confirm">Play</button>
+        </form>
+    </dialog>
+    <dialog id="notice">
+        <h2>Playback paused</h2>
+        <p id="message"></p>
+        <button id="return" class="primary">Back to title</button>
+    </dialog>
+</main>
+</body>
+</html>
